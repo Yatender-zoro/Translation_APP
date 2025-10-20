@@ -1,0 +1,232 @@
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: sans-serif;
+  color: white;
+}
+
+.background {
+  background: url('/hero_img.jpg') no-repeat center/cover;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem;
+}
+
+/* Logo Section */
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.logo img {
+  max-width: 200px;
+  height: auto;
+}
+
+/* Cards Container */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 80rem;
+}
+
+/* Card Base */
+.from,
+.to {
+  background-color: rgb(28, 27, 27);
+  
+  max-width: 40rem;
+  min-width: 300px;
+  height: auto;
+  padding: 2rem;
+  border-radius: 1rem;
+  border: 2px solid rgb(87, 87, 87);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Nav Section */
+.from nav,
+.to nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  border-bottom: 2px solid rgb(87, 87, 87);
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+.from nav input,
+.to nav input {
+  display: none;
+}
+
+.from nav p,
+.to nav p {
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background-color 0.2s, color 0.2s;
+  user-select: none;
+  cursor: pointer;
+}
+
+.from nav input:checked + p,
+.to nav input:checked + p {
+  background-color: rgb(226, 226, 236);
+  color: black;
+}
+
+/* Dropdown Style */
+.dropdown {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+#drop {
+  cursor: pointer;
+}
+
+/* Textarea and Output Text */
+#inp-text,
+.txt {
+  border: none;
+  width: 100%;
+  min-height: 8rem;
+  resize: none;
+  color: white;
+  font-size: 1rem;
+  background-color: rgb(28, 27, 27);
+}
+
+.txt{
+  background-color: rgb(56,53,53)
+}
+
+#inp-text:focus {
+  outline: none;
+}
+
+/* Footer */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.5rem;
+  border-top: 2px solid rgb(87, 87, 87);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.lf {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.im-b {
+  border: 2px solid rgb(87, 87, 87);
+  border-radius: 0.4rem;
+  cursor: pointer;
+  padding: 0.3rem;
+}
+
+.im-b:hover{
+  transform: scale(1.5);
+}
+
+.rf {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+/* Translate Button */
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: rgb(34, 34, 211);
+  border-radius: 0.3rem;
+  border: 0.1rem solid rgb(207, 198, 198);
+  cursor: pointer;
+  width: 7rem;
+  padding: 0.5rem;
+  user-select: none;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  background-color: rgb(60, 60, 250);
+  transform: scale(1.05);
+}
+
+/* --- MEDIA QUERIES --- */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .cards {
+    gap: 1.5rem;
+  }
+
+  .from,
+  .to {
+    flex: 1 1 28rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .background {
+    padding: 1rem;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .from,
+  .to {
+    width: 100%;
+    padding: 1.5rem;
+  }
+
+  .txt,
+  #inp-text {
+    min-height: 6rem;
+    font-size: 0.9rem;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rf {
+    align-items: flex-start;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
